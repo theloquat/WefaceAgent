@@ -1,0 +1,9 @@
+suite_id: edca_semantic_metric_fixture_v1
+fixture_only: true
+cases:
+  - case_id: successful_transfer
+    candidate: ../samples/semantic_eval/success_candidate.json
+    golden: ../samples/semantic_eval/success_golden.json
+  - case_id: failed_transfer
+    candidate: ../samples/semantic_eval/failure_candidate.json
+    golden: ../samples/semantic_eval/failure_golden.json

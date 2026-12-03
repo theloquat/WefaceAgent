@@ -1,0 +1,33 @@
+suite_id: edca_agent_routes_v1
+cases:
+  - case_id: multi_view_clean
+    condition: C1, task present, three video views, consistent outcomes
+    expected_route: multi_view_semantic
+    expected_status: awaiting_review
+    expected_review_codes:
+      - HUMAN_CONFIRMATION_REQUIRED
+  - case_id: single_view_clean
+    condition: C1, task present, one video view
+    expected_route: single_view_semantic
+    expected_status: awaiting_review
+    expected_review_codes:
+      - HUMAN_CONFIRMATION_REQUIRED
+  - case_id: qc_blocked
+    condition: required view missing and QualityReport blocked
+    expected_route: qc_blocked
+    expected_status: qc_blocked
+    expected_model_calls: 0
+  - case_id: missing_task
+    condition: C1, three video views, source task missing
+    expected_route: task_recovery
+    expected_status: awaiting_review
+    expected_review_codes:
+      - SOURCE_TASK_MISSING
+      - LOW_COMPOSITE_CONFIDENCE
+  - case_id: cross_view_conflict
+    condition: C1, three views disagree on outcome
+    expected_route: multi_view_semantic
+    expected_status: awaiting_review
+    expected_review_codes:
+      - CROSS_VIEW_CONFLICT
+      - LOW_COMPOSITE_CONFIDENCE

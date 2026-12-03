@@ -1,0 +1,29 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+.DS_Store
+
+# Local credentials and personal notes
+.env
+.env.*
+!.env.example
+docs/10-project-interview-question-bank.md
+
+# Generated runtime artifacts
+outputs/
+logs/
+samples/qc_eval/
+
+# Company or customer data must never be committed.
+data/private/
+data/workbench/
+data/inbox/*
+!data/inbox/README.md
+samples/private/

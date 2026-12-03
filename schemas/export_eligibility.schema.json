@@ -1,0 +1,98 @@
+{
+  "$defs": {
+    "EligibilityCheck": {
+      "additionalProperties": false,
+      "properties": {
+        "check_id": {
+          "title": "Check Id",
+          "type": "string"
+        },
+        "passed": {
+          "title": "Passed",
+          "type": "boolean"
+        },
+        "required": {
+          "default": true,
+          "title": "Required",
+          "type": "boolean"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        }
+      },
+      "required": [
+        "check_id",
+        "passed",
+        "message"
+      ],
+      "title": "EligibilityCheck",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "report_version": {
+      "default": "0.1.0",
+      "title": "Report Version",
+      "type": "string"
+    },
+    "export_type": {
+      "title": "Export Type",
+      "type": "string"
+    },
+    "dataset_id": {
+      "title": "Dataset Id",
+      "type": "string"
+    },
+    "generated_at": {
+      "format": "date-time",
+      "title": "Generated At",
+      "type": "string"
+    },
+    "eligible": {
+      "title": "Eligible",
+      "type": "boolean"
+    },
+    "checks": {
+      "items": {
+        "$ref": "#/$defs/EligibilityCheck"
+      },
+      "title": "Checks",
+      "type": "array"
+    },
+    "episode_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Episode Ids",
+      "type": "array"
+    },
+    "output_uri": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Output Uri"
+    },
+    "disclaimer": {
+      "title": "Disclaimer",
+      "type": "string"
+    }
+  },
+  "required": [
+    "export_type",
+    "dataset_id",
+    "eligible",
+    "checks",
+    "episode_ids",
+    "disclaimer"
+  ],
+  "title": "ExportEligibilityReport",
+  "type": "object"
+}

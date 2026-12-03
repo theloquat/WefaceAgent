@@ -1,0 +1,52 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "export_version": {
+      "default": "0.1.0",
+      "title": "Export Version",
+      "type": "string"
+    },
+    "dataset_id": {
+      "title": "Dataset Id",
+      "type": "string"
+    },
+    "episode_count": {
+      "minimum": 0,
+      "title": "Episode Count",
+      "type": "integer"
+    },
+    "frame_count": {
+      "minimum": 0,
+      "title": "Frame Count",
+      "type": "integer"
+    },
+    "task_count": {
+      "minimum": 0,
+      "title": "Task Count",
+      "type": "integer"
+    },
+    "roundtrip_valid": {
+      "title": "Roundtrip Valid",
+      "type": "boolean"
+    },
+    "annotation_sidecar_uri": {
+      "title": "Annotation Sidecar Uri",
+      "type": "string"
+    },
+    "capability_statement": {
+      "title": "Capability Statement",
+      "type": "string"
+    }
+  },
+  "required": [
+    "dataset_id",
+    "episode_count",
+    "frame_count",
+    "task_count",
+    "roundtrip_valid",
+    "annotation_sidecar_uri",
+    "capability_statement"
+  ],
+  "title": "LeRobotExportSummary",
+  "type": "object"
+}

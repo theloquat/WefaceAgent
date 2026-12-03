@@ -1,0 +1,30 @@
+rule_set_id: edca_deterministic_baseline
+version: 0.1.0
+
+# These are an auditable PoC baseline, not universal robotics-data truth.
+# A production dataset should version its own calibrated rule profile.
+media:
+  min_duration_seconds: 0.5
+  max_decode_frame_delta: 1
+  black_mean_threshold: 10.0
+  max_black_frame_ratio: 0.10
+  overexposed_pixel_threshold: 250
+  overexposed_pixel_ratio_per_frame: 0.90
+  max_overexposed_frame_ratio: 0.20
+  min_laplacian_variance: 8.0
+  max_blurry_frame_ratio: 0.80
+  frozen_mad_threshold: 0.10
+  max_frozen_pair_ratio: 0.80
+  max_sampled_frames: 600
+  sample_stride: 1
+
+multiview:
+  max_duration_delta_seconds: 0.25
+  max_fps_delta: 0.50
+  require_same_resolution: false
+
+signals:
+  max_row_count_delta: 1
+  max_null_ratio: 0.0
+  max_non_finite_ratio: 0.0
+  require_strict_timestamp: true

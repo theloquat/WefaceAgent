@@ -1,0 +1,61 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "summary_version": {
+      "default": "0.2.0",
+      "title": "Summary Version",
+      "type": "string"
+    },
+    "dataset_id": {
+      "title": "Dataset Id",
+      "type": "string"
+    },
+    "updated_at": {
+      "format": "date-time",
+      "title": "Updated At",
+      "type": "string"
+    },
+    "episode_count": {
+      "minimum": 0,
+      "title": "Episode Count",
+      "type": "integer"
+    },
+    "pending_count": {
+      "minimum": 0,
+      "title": "Pending Count",
+      "type": "integer"
+    },
+    "approved_count": {
+      "minimum": 0,
+      "title": "Approved Count",
+      "type": "integer"
+    },
+    "rejected_count": {
+      "minimum": 0,
+      "title": "Rejected Count",
+      "type": "integer"
+    },
+    "reanalysis_count": {
+      "minimum": 0,
+      "title": "Reanalysis Count",
+      "type": "integer"
+    },
+    "records": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Records",
+      "type": "object"
+    }
+  },
+  "required": [
+    "dataset_id",
+    "episode_count",
+    "pending_count",
+    "approved_count",
+    "rejected_count",
+    "reanalysis_count"
+  ],
+  "title": "ReviewWorkspaceSummary",
+  "type": "object"
+}

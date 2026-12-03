@@ -1,0 +1,71 @@
+{
+  "codebase_version": "v3.0",
+  "repo_id": "edca/demo_lerobot_v3",
+  "robot_type": "demo_dual_arm",
+  "total_episodes": 1,
+  "total_frames": 30,
+  "total_tasks": 1,
+  "fps": 15,
+  "data_path": "data/chunk-{chunk_index:03d}/file-{file_index:03d}.parquet",
+  "video_path": "videos/{video_key}/chunk-{chunk_index:03d}/file-{file_index:03d}.mp4",
+  "features": {
+    "observation.images.head": {
+      "dtype": "video",
+      "shape": [
+        240,
+        320,
+        3
+      ],
+      "fps": 15
+    },
+    "observation.state": {
+      "dtype": "float32",
+      "shape": [
+        7
+      ],
+      "fps": 15
+    },
+    "action": {
+      "dtype": "float32",
+      "shape": [
+        7
+      ],
+      "fps": 15
+    },
+    "timestamp": {
+      "dtype": "float32",
+      "shape": [
+        1
+      ],
+      "fps": 15
+    },
+    "episode_index": {
+      "dtype": "int64",
+      "shape": [
+        1
+      ],
+      "fps": 15
+    },
+    "frame_index": {
+      "dtype": "int64",
+      "shape": [
+        1
+      ],
+      "fps": 15
+    },
+    "index": {
+      "dtype": "int64",
+      "shape": [
+        1
+      ],
+      "fps": 15
+    },
+    "task_index": {
+      "dtype": "int64",
+      "shape": [
+        1
+      ],
+      "fps": 15
+    }
+  }
+}

@@ -1,0 +1,30 @@
+agent_id: edca_semantic_curation_agent
+version: 0.3.0
+prompt_version: semantic_preannotation_v3
+max_model_attempts: 2
+require_human_confirmation: true
+
+sampling:
+  frames_per_view: 6
+  contact_sheet_columns: 3
+  thumbnail_width: 320
+  boundary_window_seconds: 0.40
+  boundary_sample_step_seconds: 0.10
+
+confidence:
+  review_threshold: 0.75
+  task_recovery_cap: 0.69
+  cross_view_conflict_cap: 0.49
+
+adaptive_evidence:
+  enabled: true
+  trigger_confidence: 0.76
+  verifier_apply_threshold: 0.80
+  max_initial_vlm_calls: 3
+  max_verification_views: 2
+  max_evidence_rounds: 2
+  max_tool_calls_per_round: 3
+  max_added_frames_per_episode: 18
+  dense_window_seconds: 1.20
+  dense_sample_fps: 6
+  motion_peak_count: 3

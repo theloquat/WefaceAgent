@@ -1,0 +1,18 @@
+{
+  "task_description": "attempt to move the cup",
+  "objects": ["cup"],
+  "outcome": "uncertain",
+  "segments": [
+    {
+      "label": "failure",
+      "start_seconds": 0.8,
+      "end_seconds": 1.8,
+      "description": "the transfer may have failed",
+      "evidence_views": ["camera.head.rgb"],
+      "confidence": 0.55
+    }
+  ],
+  "anomalies": ["possible drop"],
+  "view_assessments": [],
+  "overall_confidence": 0.55
+}

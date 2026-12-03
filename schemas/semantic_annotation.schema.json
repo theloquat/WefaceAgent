@@ -1,0 +1,160 @@
+{
+  "$defs": {
+    "PhaseLabel": {
+      "enum": [
+        "idle",
+        "approach",
+        "contact_or_grasp",
+        "manipulate_or_transport",
+        "release",
+        "retract",
+        "recovery",
+        "failure"
+      ],
+      "title": "PhaseLabel",
+      "type": "string"
+    },
+    "SemanticSegment": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "$ref": "#/$defs/PhaseLabel"
+        },
+        "start_seconds": {
+          "minimum": 0,
+          "title": "Start Seconds",
+          "type": "number"
+        },
+        "end_seconds": {
+          "exclusiveMinimum": 0,
+          "title": "End Seconds",
+          "type": "number"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "evidence_views": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Evidence Views",
+          "type": "array"
+        },
+        "confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        }
+      },
+      "required": [
+        "label",
+        "start_seconds",
+        "end_seconds",
+        "description",
+        "evidence_views",
+        "confidence"
+      ],
+      "title": "SemanticSegment",
+      "type": "object"
+    },
+    "TaskOutcome": {
+      "enum": [
+        "success",
+        "failure",
+        "uncertain"
+      ],
+      "title": "TaskOutcome",
+      "type": "string"
+    },
+    "ViewAssessment": {
+      "additionalProperties": false,
+      "properties": {
+        "stream_name": {
+          "title": "Stream Name",
+          "type": "string"
+        },
+        "outcome": {
+          "$ref": "#/$defs/TaskOutcome"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        },
+        "confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        }
+      },
+      "required": [
+        "stream_name",
+        "outcome",
+        "summary",
+        "confidence"
+      ],
+      "title": "ViewAssessment",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "VLM proposal only; it is not an approved ground-truth label.",
+  "properties": {
+    "annotation_version": {
+      "default": "0.1.0",
+      "title": "Annotation Version",
+      "type": "string"
+    },
+    "task_description": {
+      "title": "Task Description",
+      "type": "string"
+    },
+    "objects": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Objects",
+      "type": "array"
+    },
+    "outcome": {
+      "$ref": "#/$defs/TaskOutcome"
+    },
+    "segments": {
+      "items": {
+        "$ref": "#/$defs/SemanticSegment"
+      },
+      "title": "Segments",
+      "type": "array"
+    },
+    "anomalies": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Anomalies",
+      "type": "array"
+    },
+    "view_assessments": {
+      "items": {
+        "$ref": "#/$defs/ViewAssessment"
+      },
+      "title": "View Assessments",
+      "type": "array"
+    },
+    "overall_confidence": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Overall Confidence",
+      "type": "number"
+    }
+  },
+  "required": [
+    "task_description",
+    "outcome",
+    "overall_confidence"
+  ],
+  "title": "SemanticAnnotation",
+  "type": "object"
+}

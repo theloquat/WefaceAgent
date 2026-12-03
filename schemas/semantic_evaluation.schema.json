@@ -1,0 +1,141 @@
+{
+  "$defs": {
+    "SemanticCaseMetrics": {
+      "additionalProperties": false,
+      "properties": {
+        "case_id": {
+          "title": "Case Id",
+          "type": "string"
+        },
+        "outcome_correct": {
+          "title": "Outcome Correct",
+          "type": "boolean"
+        },
+        "object_precision": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Object Precision",
+          "type": "number"
+        },
+        "object_recall": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Object Recall",
+          "type": "number"
+        },
+        "object_f1": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Object F1",
+          "type": "number"
+        },
+        "segment_precision": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Segment Precision",
+          "type": "number"
+        },
+        "segment_recall": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Segment Recall",
+          "type": "number"
+        },
+        "segment_f1": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Segment F1",
+          "type": "number"
+        },
+        "mean_temporal_iou": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Mean Temporal Iou",
+          "type": "number"
+        }
+      },
+      "required": [
+        "case_id",
+        "outcome_correct",
+        "object_precision",
+        "object_recall",
+        "object_f1",
+        "segment_precision",
+        "segment_recall",
+        "segment_f1",
+        "mean_temporal_iou"
+      ],
+      "title": "SemanticCaseMetrics",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "report_version": {
+      "default": "0.1.0",
+      "title": "Report Version",
+      "type": "string"
+    },
+    "suite_id": {
+      "title": "Suite Id",
+      "type": "string"
+    },
+    "fixture_only": {
+      "title": "Fixture Only",
+      "type": "boolean"
+    },
+    "case_count": {
+      "minimum": 0,
+      "title": "Case Count",
+      "type": "integer"
+    },
+    "outcome_accuracy": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Outcome Accuracy",
+      "type": "number"
+    },
+    "object_f1": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Object F1",
+      "type": "number"
+    },
+    "segment_f1": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Segment F1",
+      "type": "number"
+    },
+    "mean_temporal_iou": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Mean Temporal Iou",
+      "type": "number"
+    },
+    "cases": {
+      "items": {
+        "$ref": "#/$defs/SemanticCaseMetrics"
+      },
+      "title": "Cases",
+      "type": "array"
+    },
+    "disclaimer": {
+      "title": "Disclaimer",
+      "type": "string"
+    }
+  },
+  "required": [
+    "suite_id",
+    "fixture_only",
+    "case_count",
+    "outcome_accuracy",
+    "object_f1",
+    "segment_f1",
+    "mean_temporal_iou",
+    "cases",
+    "disclaimer"
+  ],
+  "title": "SemanticEvaluationReport",
+  "type": "object"
+}

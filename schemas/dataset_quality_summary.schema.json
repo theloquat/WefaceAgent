@@ -1,0 +1,72 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "summary_version": {
+      "default": "0.1.0",
+      "title": "Summary Version",
+      "type": "string"
+    },
+    "dataset_id": {
+      "title": "Dataset Id",
+      "type": "string"
+    },
+    "generated_at": {
+      "format": "date-time",
+      "title": "Generated At",
+      "type": "string"
+    },
+    "rule_set_id": {
+      "title": "Rule Set Id",
+      "type": "string"
+    },
+    "rule_set_version": {
+      "title": "Rule Set Version",
+      "type": "string"
+    },
+    "episode_count": {
+      "minimum": 0,
+      "title": "Episode Count",
+      "type": "integer"
+    },
+    "passed_count": {
+      "minimum": 0,
+      "title": "Passed Count",
+      "type": "integer"
+    },
+    "warning_count": {
+      "minimum": 0,
+      "title": "Warning Count",
+      "type": "integer"
+    },
+    "blocked_count": {
+      "minimum": 0,
+      "title": "Blocked Count",
+      "type": "integer"
+    },
+    "issue_counts_by_code": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "title": "Issue Counts By Code",
+      "type": "object"
+    },
+    "reports": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Reports",
+      "type": "object"
+    }
+  },
+  "required": [
+    "dataset_id",
+    "rule_set_id",
+    "rule_set_version",
+    "episode_count",
+    "passed_count",
+    "warning_count",
+    "blocked_count"
+  ],
+  "title": "DatasetQualitySummary",
+  "type": "object"
+}

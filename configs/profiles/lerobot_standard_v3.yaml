@@ -1,0 +1,38 @@
+profile_id: lerobot_standard_v3
+version: 0.1.0
+reader: lerobot_v3
+description: 标准 LeRobot v3 Profile；保留未知 feature，不猜测其物理语义
+task_paths:
+  - task.instruction
+  - lerobot.tasks.0
+task_id_paths:
+  - lerobot.task_index
+robot_type_paths:
+  - lerobot.info.robot_type
+embodiment:
+  kind: robot_demonstration
+  device: robot
+  target_robot: null
+unmapped_policy: preserve
+stream_rules:
+  - match: observation.images.*
+    canonical_name: "{source}"
+    modality: rgb_video
+    role: "{suffix}"
+    required: false
+  - match: observation.state
+    canonical_name: robot.state
+    modality: state
+    role: proprioception
+    required: false
+  - match: action
+    canonical_name: robot.action
+    modality: action
+    role: control
+    required: false
+  - match: timestamp
+    canonical_name: time.timestamp
+    modality: timestamp
+    role: primary_clock
+    required: false
+

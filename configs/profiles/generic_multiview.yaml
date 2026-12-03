@@ -1,0 +1,32 @@
+profile_id: generic_multiview_demo
+version: 0.1.0
+reader: generic_media
+description: 脱敏的 RoboPocket-like 三视角视频包；不是官方 DM3 导出格式
+task_paths:
+  - task.instruction
+  - task.task_description
+task_id_paths:
+  - task.task_id
+robot_type_paths: []
+embodiment:
+  kind: human_demonstration
+  device: phone_wearable
+  target_robot: null
+unmapped_policy: preserve
+stream_rules:
+  - match: head.mp4
+    canonical_name: camera.head.rgb
+    modality: rgb_video
+    role: head
+    required: true
+  - match: left.mp4
+    canonical_name: camera.left_hand.rgb
+    modality: rgb_video
+    role: left_hand
+    required: true
+  - match: right.mp4
+    canonical_name: camera.right_hand.rgb
+    modality: rgb_video
+    role: right_hand
+    required: true
+

@@ -1,0 +1,683 @@
+{
+  "$defs": {
+    "CanonicalEpisode": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "default": "1.0.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "episode_id": {
+          "title": "Episode Id",
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/SourceDescriptor"
+        },
+        "task": {
+          "$ref": "#/$defs/TaskDescriptor"
+        },
+        "embodiment": {
+          "$ref": "#/$defs/EmbodimentDescriptor"
+        },
+        "streams": {
+          "items": {
+            "$ref": "#/$defs/StreamDescriptor"
+          },
+          "title": "Streams",
+          "type": "array"
+        },
+        "frame_count": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Frame Count"
+        },
+        "duration_seconds": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Duration Seconds"
+        },
+        "capability": {
+          "$ref": "#/$defs/CapabilityAssessment"
+        },
+        "quality": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/QualityAssessmentRef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "semantic": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SemanticAssessmentRef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "artifacts": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Artifacts",
+          "type": "object"
+        },
+        "provenance": {
+          "$ref": "#/$defs/Provenance"
+        },
+        "issues": {
+          "items": {
+            "$ref": "#/$defs/Issue"
+          },
+          "title": "Issues",
+          "type": "array"
+        }
+      },
+      "required": [
+        "episode_id",
+        "source",
+        "task",
+        "embodiment",
+        "streams"
+      ],
+      "title": "CanonicalEpisode",
+      "type": "object"
+    },
+    "CapabilityAssessment": {
+      "additionalProperties": false,
+      "properties": {
+        "level": {
+          "$ref": "#/$defs/CapabilityLevel",
+          "default": "C0_REGISTERED"
+        },
+        "gates": {
+          "additionalProperties": {
+            "$ref": "#/$defs/GateStatus"
+          },
+          "title": "Gates",
+          "type": "object"
+        },
+        "observed_modalities": {
+          "items": {
+            "$ref": "#/$defs/Modality"
+          },
+          "title": "Observed Modalities",
+          "type": "array"
+        },
+        "missing_for_next_level": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Missing For Next Level",
+          "type": "array"
+        }
+      },
+      "title": "CapabilityAssessment",
+      "type": "object"
+    },
+    "CapabilityLevel": {
+      "enum": [
+        "C0_REGISTERED",
+        "C1_QUALITY_CHECKED",
+        "C2_SEMANTIC_READY",
+        "C3_SENSOR_ALIGNED",
+        "C4_TARGET_READY"
+      ],
+      "title": "CapabilityLevel",
+      "type": "string"
+    },
+    "EmbodimentDescriptor": {
+      "additionalProperties": true,
+      "properties": {
+        "kind": {
+          "title": "Kind",
+          "type": "string"
+        },
+        "device": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Device"
+        },
+        "robot_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Robot Type"
+        },
+        "target_robot": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Target Robot"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "title": "EmbodimentDescriptor",
+      "type": "object"
+    },
+    "GateStatus": {
+      "enum": [
+        "pass",
+        "pending",
+        "blocked",
+        "not_applicable"
+      ],
+      "title": "GateStatus",
+      "type": "string"
+    },
+    "Issue": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "severity": {
+          "$ref": "#/$defs/IssueSeverity"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "source_key": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Key"
+        },
+        "details": {
+          "additionalProperties": true,
+          "title": "Details",
+          "type": "object"
+        }
+      },
+      "required": [
+        "code",
+        "severity",
+        "message"
+      ],
+      "title": "Issue",
+      "type": "object"
+    },
+    "IssueSeverity": {
+      "enum": [
+        "info",
+        "warning",
+        "error",
+        "blocker"
+      ],
+      "title": "IssueSeverity",
+      "type": "string"
+    },
+    "Modality": {
+      "enum": [
+        "rgb_video",
+        "depth_video",
+        "image_sequence",
+        "state",
+        "action",
+        "pose",
+        "timestamp",
+        "audio",
+        "metadata",
+        "unknown"
+      ],
+      "title": "Modality",
+      "type": "string"
+    },
+    "Provenance": {
+      "additionalProperties": false,
+      "properties": {
+        "raw_files_immutable": {
+          "default": true,
+          "title": "Raw Files Immutable",
+          "type": "boolean"
+        },
+        "checksums_sha256": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Checksums Sha256",
+          "type": "object"
+        },
+        "transformations": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Transformations",
+          "type": "array"
+        },
+        "source_metadata": {
+          "additionalProperties": true,
+          "title": "Source Metadata",
+          "type": "object"
+        }
+      },
+      "title": "Provenance",
+      "type": "object"
+    },
+    "QualityAssessmentRef": {
+      "additionalProperties": false,
+      "description": "Summary and durable pointer to the detailed stage-two report.",
+      "properties": {
+        "status": {
+          "title": "Status",
+          "type": "string"
+        },
+        "rule_set_id": {
+          "title": "Rule Set Id",
+          "type": "string"
+        },
+        "rule_set_version": {
+          "title": "Rule Set Version",
+          "type": "string"
+        },
+        "report_uri": {
+          "title": "Report Uri",
+          "type": "string"
+        },
+        "issue_count": {
+          "minimum": 0,
+          "title": "Issue Count",
+          "type": "integer"
+        },
+        "blocker_count": {
+          "minimum": 0,
+          "title": "Blocker Count",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "status",
+        "rule_set_id",
+        "rule_set_version",
+        "report_uri",
+        "issue_count",
+        "blocker_count"
+      ],
+      "title": "QualityAssessmentRef",
+      "type": "object"
+    },
+    "SemanticAssessmentRef": {
+      "additionalProperties": false,
+      "description": "Pointers to an Agent proposal and its required review task.",
+      "properties": {
+        "status": {
+          "title": "Status",
+          "type": "string"
+        },
+        "proposal_uri": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Proposal Uri"
+        },
+        "final_annotation_uri": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Final Annotation Uri"
+        },
+        "review_task_uri": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Review Task Uri"
+        },
+        "review_record_uri": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Review Record Uri"
+        },
+        "agent_run_uri": {
+          "title": "Agent Run Uri",
+          "type": "string"
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Confidence"
+        }
+      },
+      "required": [
+        "status",
+        "agent_run_uri"
+      ],
+      "title": "SemanticAssessmentRef",
+      "type": "object"
+    },
+    "SourceDescriptor": {
+      "additionalProperties": false,
+      "properties": {
+        "dataset_id": {
+          "title": "Dataset Id",
+          "type": "string"
+        },
+        "root_uri": {
+          "title": "Root Uri",
+          "type": "string"
+        },
+        "source_format": {
+          "title": "Source Format",
+          "type": "string"
+        },
+        "reader": {
+          "$ref": "#/$defs/ToolVersion"
+        },
+        "profile": {
+          "$ref": "#/$defs/ToolVersion"
+        }
+      },
+      "required": [
+        "dataset_id",
+        "root_uri",
+        "source_format",
+        "reader",
+        "profile"
+      ],
+      "title": "SourceDescriptor",
+      "type": "object"
+    },
+    "StreamDescriptor": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "source_key": {
+          "title": "Source Key",
+          "type": "string"
+        },
+        "modality": {
+          "$ref": "#/$defs/Modality"
+        },
+        "role": {
+          "title": "Role",
+          "type": "string"
+        },
+        "uri": {
+          "title": "Uri",
+          "type": "string"
+        },
+        "storage": {
+          "title": "Storage",
+          "type": "string"
+        },
+        "dtype": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dtype"
+        },
+        "shape": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Shape"
+        },
+        "fps": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fps"
+        },
+        "clock_domain": {
+          "default": "unknown",
+          "title": "Clock Domain",
+          "type": "string"
+        },
+        "timestamps_uri": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Timestamps Uri"
+        },
+        "required": {
+          "default": false,
+          "title": "Required",
+          "type": "boolean"
+        },
+        "metadata": {
+          "additionalProperties": true,
+          "title": "Metadata",
+          "type": "object"
+        }
+      },
+      "required": [
+        "name",
+        "source_key",
+        "modality",
+        "role",
+        "uri",
+        "storage"
+      ],
+      "title": "StreamDescriptor",
+      "type": "object"
+    },
+    "TaskDescriptor": {
+      "additionalProperties": false,
+      "properties": {
+        "instruction": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Instruction"
+        },
+        "task_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Task Id"
+        },
+        "language": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Language"
+        }
+      },
+      "title": "TaskDescriptor",
+      "type": "object"
+    },
+    "ToolVersion": {
+      "additionalProperties": false,
+      "properties": {
+        "tool_id": {
+          "title": "Tool Id",
+          "type": "string"
+        },
+        "version": {
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "tool_id",
+        "version"
+      ],
+      "title": "ToolVersion",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "manifest_version": {
+      "default": "1.0.0",
+      "title": "Manifest Version",
+      "type": "string"
+    },
+    "dataset_id": {
+      "title": "Dataset Id",
+      "type": "string"
+    },
+    "source_uri": {
+      "title": "Source Uri",
+      "type": "string"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "episode_count": {
+      "title": "Episode Count",
+      "type": "integer"
+    },
+    "reader": {
+      "$ref": "#/$defs/ToolVersion"
+    },
+    "profile": {
+      "$ref": "#/$defs/ToolVersion"
+    },
+    "episodes": {
+      "items": {
+        "$ref": "#/$defs/CanonicalEpisode"
+      },
+      "title": "Episodes",
+      "type": "array"
+    }
+  },
+  "required": [
+    "dataset_id",
+    "source_uri",
+    "episode_count",
+    "reader",
+    "profile",
+    "episodes"
+  ],
+  "title": "DatasetManifest",
+  "type": "object"
+}

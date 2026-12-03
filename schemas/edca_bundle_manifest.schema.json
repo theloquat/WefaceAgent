@@ -1,0 +1,82 @@
+{
+  "$defs": {
+    "BundleEpisode": {
+      "additionalProperties": false,
+      "properties": {
+        "episode_id": {
+          "title": "Episode Id",
+          "type": "string"
+        },
+        "directory": {
+          "title": "Directory",
+          "type": "string"
+        },
+        "annotation_uri": {
+          "title": "Annotation Uri",
+          "type": "string"
+        },
+        "quality_report_uri": {
+          "title": "Quality Report Uri",
+          "type": "string"
+        },
+        "review_record_uri": {
+          "title": "Review Record Uri",
+          "type": "string"
+        },
+        "stream_count": {
+          "minimum": 0,
+          "title": "Stream Count",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "episode_id",
+        "directory",
+        "annotation_uri",
+        "quality_report_uri",
+        "review_record_uri",
+        "stream_count"
+      ],
+      "title": "BundleEpisode",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "bundle_version": {
+      "default": "1.0.0",
+      "title": "Bundle Version",
+      "type": "string"
+    },
+    "dataset_id": {
+      "title": "Dataset Id",
+      "type": "string"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "episodes": {
+      "items": {
+        "$ref": "#/$defs/BundleEpisode"
+      },
+      "title": "Episodes",
+      "type": "array"
+    },
+    "checksums_sha256": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Checksums Sha256",
+      "type": "object"
+    }
+  },
+  "required": [
+    "dataset_id",
+    "episodes",
+    "checksums_sha256"
+  ],
+  "title": "EdcaBundleManifest",
+  "type": "object"
+}

@@ -1,0 +1,157 @@
+{
+  "$defs": {
+    "TrajectoryCaseResult": {
+      "additionalProperties": false,
+      "properties": {
+        "episode_id": {
+          "title": "Episode Id",
+          "type": "string"
+        },
+        "workflow_completed": {
+          "title": "Workflow Completed",
+          "type": "boolean"
+        },
+        "budget_compliant": {
+          "title": "Budget Compliant",
+          "type": "boolean"
+        },
+        "tool_policy_compliant": {
+          "title": "Tool Policy Compliant",
+          "type": "boolean"
+        },
+        "checkpoint_recoverable": {
+          "title": "Checkpoint Recoverable",
+          "type": "boolean"
+        },
+        "global_model_calls": {
+          "minimum": 0,
+          "title": "Global Model Calls",
+          "type": "integer"
+        },
+        "verification_model_calls": {
+          "minimum": 0,
+          "title": "Verification Model Calls",
+          "type": "integer"
+        },
+        "evidence_tool_calls": {
+          "minimum": 0,
+          "title": "Evidence Tool Calls",
+          "type": "integer"
+        },
+        "evidence_rounds": {
+          "minimum": 0,
+          "title": "Evidence Rounds",
+          "type": "integer"
+        },
+        "failed_trace_steps": {
+          "minimum": 0,
+          "title": "Failed Trace Steps",
+          "type": "integer"
+        },
+        "violations": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Violations",
+          "type": "array"
+        }
+      },
+      "required": [
+        "episode_id",
+        "workflow_completed",
+        "budget_compliant",
+        "tool_policy_compliant",
+        "checkpoint_recoverable",
+        "global_model_calls",
+        "verification_model_calls",
+        "evidence_tool_calls",
+        "evidence_rounds",
+        "failed_trace_steps"
+      ],
+      "title": "TrajectoryCaseResult",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "report_version": {
+      "default": "0.1.0",
+      "title": "Report Version",
+      "type": "string"
+    },
+    "dataset_id": {
+      "title": "Dataset Id",
+      "type": "string"
+    },
+    "case_count": {
+      "minimum": 0,
+      "title": "Case Count",
+      "type": "integer"
+    },
+    "workflow_completion_rate": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Workflow Completion Rate",
+      "type": "number"
+    },
+    "budget_compliance_rate": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Budget Compliance Rate",
+      "type": "number"
+    },
+    "tool_policy_compliance_rate": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Tool Policy Compliance Rate",
+      "type": "number"
+    },
+    "checkpoint_recoverability_rate": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Checkpoint Recoverability Rate",
+      "type": "number"
+    },
+    "total_model_calls": {
+      "minimum": 0,
+      "title": "Total Model Calls",
+      "type": "integer"
+    },
+    "total_verification_calls": {
+      "minimum": 0,
+      "title": "Total Verification Calls",
+      "type": "integer"
+    },
+    "total_evidence_tool_calls": {
+      "minimum": 0,
+      "title": "Total Evidence Tool Calls",
+      "type": "integer"
+    },
+    "cases": {
+      "items": {
+        "$ref": "#/$defs/TrajectoryCaseResult"
+      },
+      "title": "Cases",
+      "type": "array"
+    },
+    "disclaimer": {
+      "title": "Disclaimer",
+      "type": "string"
+    }
+  },
+  "required": [
+    "dataset_id",
+    "case_count",
+    "workflow_completion_rate",
+    "budget_compliance_rate",
+    "tool_policy_compliance_rate",
+    "checkpoint_recoverability_rate",
+    "total_model_calls",
+    "total_verification_calls",
+    "total_evidence_tool_calls",
+    "cases",
+    "disclaimer"
+  ],
+  "title": "AgentTrajectoryEvaluationReport",
+  "type": "object"
+}

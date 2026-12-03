@@ -1,0 +1,119 @@
+{
+  "$defs": {
+    "ReviewPriority": {
+      "enum": [
+        "normal",
+        "high",
+        "urgent"
+      ],
+      "title": "ReviewPriority",
+      "type": "string"
+    },
+    "ReviewReason": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "evidence_uris": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Uris",
+          "type": "array"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "title": "ReviewReason",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "review_version": {
+      "default": "0.1.0",
+      "title": "Review Version",
+      "type": "string"
+    },
+    "review_id": {
+      "title": "Review Id",
+      "type": "string"
+    },
+    "episode_id": {
+      "title": "Episode Id",
+      "type": "string"
+    },
+    "priority": {
+      "$ref": "#/$defs/ReviewPriority"
+    },
+    "status": {
+      "default": "pending",
+      "title": "Status",
+      "type": "string"
+    },
+    "reasons": {
+      "items": {
+        "$ref": "#/$defs/ReviewReason"
+      },
+      "title": "Reasons",
+      "type": "array"
+    },
+    "proposal_uri": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Proposal Uri"
+    },
+    "agent_run_uri": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Agent Run Uri"
+    },
+    "evidence_manifest_uri": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Evidence Manifest Uri"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    }
+  },
+  "required": [
+    "review_id",
+    "episode_id",
+    "priority",
+    "reasons"
+  ],
+  "title": "ReviewTask",
+  "type": "object"
+}

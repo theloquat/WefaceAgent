@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "edca"
+version = "1.3.0"
+description = "Embodied Data Curation Agent - vendor-neutral robotics data ingestion and curation PoC"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+license = { text = "Proprietary PoC" }
+dependencies = [
+    "av>=14,<17",
+    "langchain>=1,<2",
+    "langchain-ollama>=1,<2",
+    "langgraph>=1,<2",
+    "langgraph-checkpoint-sqlite>=3,<4",
+    "numpy>=1.26,<3",
+    "Pillow>=10,<13",
+    "pydantic>=2.10,<3",
+    "pyarrow>=18,<22",
+    "PyYAML>=6,<7",
+    "rich>=13,<15",
+    "typer>=0.15,<1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8,<9",
+    "ruff>=0.9,<1",
+]
+
+[project.scripts]
+edca = "edca.cli:app"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"edca.workbench" = ["static/*.html", "static/*.css", "static/*.js"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]

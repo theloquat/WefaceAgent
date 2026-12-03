@@ -1,0 +1,148 @@
+{
+  "model_id": "recorded-semantic-fixture-v1",
+  "episodes": {
+    "generic_multiview__episode_0001": [
+      {
+        "task_description": "将杯子移动到收纳区域",
+        "objects": [
+          "杯子",
+          "收纳区域"
+        ],
+        "outcome": "success",
+        "segments": [
+          {
+            "label": "approach",
+            "start_seconds": 0.0,
+            "end_seconds": 0.4,
+            "description": "双手接近操作区域",
+            "evidence_views": [
+              "camera.head.rgb",
+              "camera.left_hand.rgb",
+              "camera.right_hand.rgb"
+            ],
+            "confidence": 0.86
+          },
+          {
+            "label": "contact_or_grasp",
+            "start_seconds": 0.4,
+            "end_seconds": 0.8,
+            "description": "手部接触并抓取目标",
+            "evidence_views": [
+              "camera.head.rgb",
+              "camera.left_hand.rgb"
+            ],
+            "confidence": 0.82
+          },
+          {
+            "label": "manipulate_or_transport",
+            "start_seconds": 0.8,
+            "end_seconds": 1.5,
+            "description": "将目标移动到收纳区域",
+            "evidence_views": [
+              "camera.head.rgb",
+              "camera.left_hand.rgb",
+              "camera.right_hand.rgb"
+            ],
+            "confidence": 0.84
+          },
+          {
+            "label": "release",
+            "start_seconds": 1.5,
+            "end_seconds": 1.9,
+            "description": "释放目标并结束操作",
+            "evidence_views": [
+              "camera.head.rgb",
+              "camera.right_hand.rgb"
+            ],
+            "confidence": 0.8
+          }
+        ],
+        "anomalies": [],
+        "view_assessments": [
+          {
+            "stream_name": "camera.head.rgb",
+            "outcome": "success",
+            "summary": "目标完成移动",
+            "confidence": 0.88
+          },
+          {
+            "stream_name": "camera.left_hand.rgb",
+            "outcome": "success",
+            "summary": "左手视角支持抓取和移动判断",
+            "confidence": 0.84
+          },
+          {
+            "stream_name": "camera.right_hand.rgb",
+            "outcome": "success",
+            "summary": "右手视角支持释放判断",
+            "confidence": 0.82
+          }
+        ],
+        "overall_confidence": 0.85
+      }
+    ],
+    "edca_demo_lerobot_v3__episode_000000": [
+      {
+        "task_description": "抓取杯子并放入容器",
+        "objects": [
+          "杯子",
+          "容器"
+        ],
+        "outcome": "success",
+        "segments": [
+          {
+            "label": "approach",
+            "start_seconds": 0.0,
+            "end_seconds": 0.5,
+            "description": "机械臂接近杯子",
+            "evidence_views": [
+              "observation.images.head"
+            ],
+            "confidence": 0.84
+          },
+          {
+            "label": "contact_or_grasp",
+            "start_seconds": 0.5,
+            "end_seconds": 0.9,
+            "description": "夹爪抓取杯子",
+            "evidence_views": [
+              "observation.images.head"
+            ],
+            "confidence": 0.82
+          },
+          {
+            "label": "manipulate_or_transport",
+            "start_seconds": 0.9,
+            "end_seconds": 1.5,
+            "description": "机械臂移动杯子",
+            "evidence_views": [
+              "observation.images.head"
+            ],
+            "confidence": 0.81
+          },
+          {
+            "label": "release",
+            "start_seconds": 1.5,
+            "end_seconds": 1.9,
+            "description": "在容器中释放杯子",
+            "evidence_views": [
+              "observation.images.head"
+            ],
+            "confidence": 0.8
+          }
+        ],
+        "anomalies": [],
+        "view_assessments": [
+          {
+            "stream_name": "observation.images.head",
+            "outcome": "success",
+            "summary": "单视角支持任务完成判断",
+            "confidence": 0.84
+          }
+        ],
+        "overall_confidence": 0.83
+      }
+    ]
+  },
+  "default": []
+}

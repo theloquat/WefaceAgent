@@ -1,0 +1,97 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "summary_version": {
+      "default": "0.3.0",
+      "title": "Summary Version",
+      "type": "string"
+    },
+    "dataset_id": {
+      "title": "Dataset Id",
+      "type": "string"
+    },
+    "orchestration_engine": {
+      "default": "langgraph",
+      "title": "Orchestration Engine",
+      "type": "string"
+    },
+    "generated_at": {
+      "format": "date-time",
+      "title": "Generated At",
+      "type": "string"
+    },
+    "episode_count": {
+      "minimum": 0,
+      "title": "Episode Count",
+      "type": "integer"
+    },
+    "preannotated_count": {
+      "minimum": 0,
+      "title": "Preannotated Count",
+      "type": "integer"
+    },
+    "review_count": {
+      "minimum": 0,
+      "title": "Review Count",
+      "type": "integer"
+    },
+    "qc_blocked_count": {
+      "minimum": 0,
+      "title": "Qc Blocked Count",
+      "type": "integer"
+    },
+    "failed_count": {
+      "minimum": 0,
+      "title": "Failed Count",
+      "type": "integer"
+    },
+    "adaptive_episode_count": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Adaptive Episode Count",
+      "type": "integer"
+    },
+    "model_call_count": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Model Call Count",
+      "type": "integer"
+    },
+    "verification_call_count": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Verification Call Count",
+      "type": "integer"
+    },
+    "evidence_tool_call_count": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Evidence Tool Call Count",
+      "type": "integer"
+    },
+    "routes": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "title": "Routes",
+      "type": "object"
+    },
+    "runs": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Runs",
+      "type": "object"
+    }
+  },
+  "required": [
+    "dataset_id",
+    "episode_count",
+    "preannotated_count",
+    "review_count",
+    "qc_blocked_count",
+    "failed_count"
+  ],
+  "title": "AgentDatasetSummary",
+  "type": "object"
+}

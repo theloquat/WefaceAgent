@@ -1,0 +1,18 @@
+{
+  "task_description": "the cup was dropped before placement",
+  "objects": ["cup", "table"],
+  "outcome": "failure",
+  "segments": [
+    {
+      "label": "failure",
+      "start_seconds": 0.7,
+      "end_seconds": 1.9,
+      "description": "cup dropped",
+      "evidence_views": ["camera.head.rgb"],
+      "confidence": 1.0
+    }
+  ],
+  "anomalies": ["object dropped"],
+  "view_assessments": [],
+  "overall_confidence": 1.0
+}

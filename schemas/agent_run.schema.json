@@ -1,0 +1,1384 @@
+{
+  "$defs": {
+    "AgentRoute": {
+      "enum": [
+        "qc_blocked",
+        "single_view_semantic",
+        "multi_view_semantic",
+        "task_recovery"
+      ],
+      "title": "AgentRoute",
+      "type": "string"
+    },
+    "AgentRunStatus": {
+      "enum": [
+        "received",
+        "validating",
+        "qc_blocked",
+        "curating",
+        "preannotated",
+        "awaiting_review",
+        "review_approved",
+        "review_rejected",
+        "reanalysis_requested",
+        "failed"
+      ],
+      "title": "AgentRunStatus",
+      "type": "string"
+    },
+    "AgentTraceStep": {
+      "additionalProperties": false,
+      "properties": {
+        "sequence": {
+          "minimum": 0,
+          "title": "Sequence",
+          "type": "integer"
+        },
+        "state": {
+          "$ref": "#/$defs/AgentRunStatus"
+        },
+        "decision": {
+          "title": "Decision",
+          "type": "string"
+        },
+        "tool": {
+          "title": "Tool",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/TraceStatus"
+        },
+        "started_at": {
+          "format": "date-time",
+          "title": "Started At",
+          "type": "string"
+        },
+        "duration_ms": {
+          "minimum": 0,
+          "title": "Duration Ms",
+          "type": "integer"
+        },
+        "input_summary": {
+          "additionalProperties": true,
+          "title": "Input Summary",
+          "type": "object"
+        },
+        "output_summary": {
+          "additionalProperties": true,
+          "title": "Output Summary",
+          "type": "object"
+        },
+        "error": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Error"
+        }
+      },
+      "required": [
+        "sequence",
+        "state",
+        "decision",
+        "tool",
+        "status",
+        "started_at",
+        "duration_ms"
+      ],
+      "title": "AgentTraceStep",
+      "type": "object"
+    },
+    "AnnotationCorrection": {
+      "additionalProperties": false,
+      "description": "Typed, conservative correction proposed by one view verifier.",
+      "properties": {
+        "task_description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Task Description"
+        },
+        "objects": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Objects"
+        },
+        "outcome": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TaskOutcome"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "segments": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/SemanticSegment"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Segments"
+        },
+        "rationale": {
+          "title": "Rationale",
+          "type": "string"
+        }
+      },
+      "required": [
+        "rationale"
+      ],
+      "title": "AnnotationCorrection",
+      "type": "object"
+    },
+    "AnnotationValidation": {
+      "additionalProperties": false,
+      "properties": {
+        "valid": {
+          "title": "Valid",
+          "type": "boolean"
+        },
+        "errors": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Errors",
+          "type": "array"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        },
+        "known_views": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Known Views",
+          "type": "array"
+        },
+        "structure_score": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Structure Score",
+          "type": "number"
+        },
+        "view_consistency_score": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "View Consistency Score",
+          "type": "number"
+        },
+        "composite_confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Composite Confidence",
+          "type": "number"
+        }
+      },
+      "required": [
+        "valid",
+        "structure_score",
+        "view_consistency_score",
+        "composite_confidence"
+      ],
+      "title": "AnnotationValidation",
+      "type": "object"
+    },
+    "BoundaryRefinement": {
+      "additionalProperties": false,
+      "properties": {
+        "segment_index": {
+          "minimum": 0,
+          "title": "Segment Index",
+          "type": "integer"
+        },
+        "boundary": {
+          "title": "Boundary",
+          "type": "string"
+        },
+        "proposed_seconds": {
+          "minimum": 0,
+          "title": "Proposed Seconds",
+          "type": "number"
+        },
+        "refined_seconds": {
+          "minimum": 0,
+          "title": "Refined Seconds",
+          "type": "number"
+        },
+        "motion_score": {
+          "minimum": 0,
+          "title": "Motion Score",
+          "type": "number"
+        },
+        "applied": {
+          "title": "Applied",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "segment_index",
+        "boundary",
+        "proposed_seconds",
+        "refined_seconds",
+        "motion_score",
+        "applied"
+      ],
+      "title": "BoundaryRefinement",
+      "type": "object"
+    },
+    "ConflictReport": {
+      "additionalProperties": false,
+      "properties": {
+        "resolved": {
+          "title": "Resolved",
+          "type": "boolean"
+        },
+        "evidence_round": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Evidence Round",
+          "type": "integer"
+        },
+        "reason_codes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Reason Codes",
+          "type": "array"
+        },
+        "verified_views": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Verified Views",
+          "type": "array"
+        },
+        "applied_corrections": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Applied Corrections",
+          "type": "array"
+        },
+        "unresolved_views": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Unresolved Views",
+          "type": "array"
+        }
+      },
+      "required": [
+        "resolved"
+      ],
+      "title": "ConflictReport",
+      "type": "object"
+    },
+    "EvidenceAssessment": {
+      "additionalProperties": false,
+      "properties": {
+        "sufficient": {
+          "default": true,
+          "title": "Sufficient",
+          "type": "boolean"
+        },
+        "uncertainty_reasons": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Uncertainty Reasons",
+          "type": "array"
+        },
+        "suspicious_views": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Suspicious Views",
+          "type": "array"
+        },
+        "suspicious_intervals": {
+          "items": {
+            "$ref": "#/$defs/TimeInterval"
+          },
+          "title": "Suspicious Intervals",
+          "type": "array"
+        },
+        "requested_evidence": {
+          "items": {
+            "$ref": "#/$defs/EvidenceRequest"
+          },
+          "title": "Requested Evidence",
+          "type": "array"
+        }
+      },
+      "title": "EvidenceAssessment",
+      "type": "object"
+    },
+    "EvidenceBundle": {
+      "additionalProperties": false,
+      "properties": {
+        "episode_id": {
+          "title": "Episode Id",
+          "type": "string"
+        },
+        "sampling_strategy": {
+          "title": "Sampling Strategy",
+          "type": "string"
+        },
+        "frames": {
+          "items": {
+            "$ref": "#/$defs/EvidenceFrame"
+          },
+          "title": "Frames",
+          "type": "array"
+        },
+        "contact_sheets": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Contact Sheets",
+          "type": "object"
+        },
+        "manifest_uri": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Manifest Uri"
+        },
+        "evidence_round": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Evidence Round",
+          "type": "integer"
+        },
+        "request_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Request Id"
+        }
+      },
+      "required": [
+        "episode_id",
+        "sampling_strategy",
+        "frames"
+      ],
+      "title": "EvidenceBundle",
+      "type": "object"
+    },
+    "EvidenceFrame": {
+      "additionalProperties": false,
+      "properties": {
+        "stream_name": {
+          "title": "Stream Name",
+          "type": "string"
+        },
+        "timestamp_seconds": {
+          "minimum": 0,
+          "title": "Timestamp Seconds",
+          "type": "number"
+        },
+        "frame_index": {
+          "minimum": 0,
+          "title": "Frame Index",
+          "type": "integer"
+        },
+        "image_uri": {
+          "title": "Image Uri",
+          "type": "string"
+        },
+        "motion_score": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Motion Score"
+        }
+      },
+      "required": [
+        "stream_name",
+        "timestamp_seconds",
+        "frame_index",
+        "image_uri"
+      ],
+      "title": "EvidenceFrame",
+      "type": "object"
+    },
+    "EvidenceRequest": {
+      "additionalProperties": false,
+      "description": "A model suggestion that is executed only after deterministic policy checks.",
+      "properties": {
+        "tool": {
+          "$ref": "#/$defs/EvidenceToolName"
+        },
+        "view_name": {
+          "title": "View Name",
+          "type": "string"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "timestamps_seconds": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Timestamps Seconds",
+          "type": "array"
+        },
+        "interval": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TimeInterval"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "top_k": {
+          "default": 3,
+          "maximum": 8,
+          "minimum": 1,
+          "title": "Top K",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "tool",
+        "view_name",
+        "reason"
+      ],
+      "title": "EvidenceRequest",
+      "type": "object"
+    },
+    "EvidenceRiskReport": {
+      "additionalProperties": false,
+      "properties": {
+        "needs_verification": {
+          "title": "Needs Verification",
+          "type": "boolean"
+        },
+        "reason_codes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Reason Codes",
+          "type": "array"
+        },
+        "target_views": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Target Views",
+          "type": "array"
+        },
+        "target_intervals": {
+          "items": {
+            "$ref": "#/$defs/TimeInterval"
+          },
+          "title": "Target Intervals",
+          "type": "array"
+        },
+        "planned_requests": {
+          "items": {
+            "$ref": "#/$defs/EvidenceRequest"
+          },
+          "title": "Planned Requests",
+          "type": "array"
+        },
+        "evidence_round": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Evidence Round",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "needs_verification"
+      ],
+      "title": "EvidenceRiskReport",
+      "type": "object"
+    },
+    "EvidenceToolCall": {
+      "additionalProperties": false,
+      "properties": {
+        "call_id": {
+          "title": "Call Id",
+          "type": "string"
+        },
+        "tool": {
+          "$ref": "#/$defs/EvidenceToolName"
+        },
+        "view_name": {
+          "title": "View Name",
+          "type": "string"
+        },
+        "arguments": {
+          "additionalProperties": true,
+          "title": "Arguments",
+          "type": "object"
+        },
+        "status": {
+          "$ref": "#/$defs/TraceStatus"
+        },
+        "evidence_round": {
+          "minimum": 0,
+          "title": "Evidence Round",
+          "type": "integer"
+        },
+        "evidence_manifest_uri": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence Manifest Uri"
+        },
+        "cache_hit": {
+          "default": false,
+          "title": "Cache Hit",
+          "type": "boolean"
+        },
+        "duration_ms": {
+          "minimum": 0,
+          "title": "Duration Ms",
+          "type": "integer"
+        },
+        "error": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Error"
+        }
+      },
+      "required": [
+        "call_id",
+        "tool",
+        "view_name",
+        "status",
+        "evidence_round",
+        "duration_ms"
+      ],
+      "title": "EvidenceToolCall",
+      "type": "object"
+    },
+    "EvidenceToolName": {
+      "enum": [
+        "sample_frames",
+        "sample_window",
+        "get_motion_peaks"
+      ],
+      "title": "EvidenceToolName",
+      "type": "string"
+    },
+    "ModelInvocation": {
+      "additionalProperties": false,
+      "properties": {
+        "provider": {
+          "title": "Provider",
+          "type": "string"
+        },
+        "model_id": {
+          "title": "Model Id",
+          "type": "string"
+        },
+        "prompt_version": {
+          "title": "Prompt Version",
+          "type": "string"
+        },
+        "attempt_count": {
+          "minimum": 0,
+          "title": "Attempt Count",
+          "type": "integer"
+        },
+        "response_sha256": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Response Sha256"
+        },
+        "raw_response_uri": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Raw Response Uri"
+        },
+        "request_kind": {
+          "default": "global_proposal",
+          "title": "Request Kind",
+          "type": "string"
+        },
+        "target_view": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Target View"
+        },
+        "evidence_round": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Evidence Round",
+          "type": "integer"
+        },
+        "duration_ms": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Duration Ms",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "provider",
+        "model_id",
+        "prompt_version",
+        "attempt_count"
+      ],
+      "title": "ModelInvocation",
+      "type": "object"
+    },
+    "PhaseLabel": {
+      "enum": [
+        "idle",
+        "approach",
+        "contact_or_grasp",
+        "manipulate_or_transport",
+        "release",
+        "retract",
+        "recovery",
+        "failure"
+      ],
+      "title": "PhaseLabel",
+      "type": "string"
+    },
+    "ReanalysisErrorType": {
+      "enum": [
+        "outcome",
+        "object",
+        "phase_boundary",
+        "task_description",
+        "occlusion",
+        "other"
+      ],
+      "title": "ReanalysisErrorType",
+      "type": "string"
+    },
+    "ReanalysisFeedback": {
+      "additionalProperties": false,
+      "properties": {
+        "error_types": {
+          "items": {
+            "$ref": "#/$defs/ReanalysisErrorType"
+          },
+          "title": "Error Types",
+          "type": "array"
+        },
+        "target_views": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Target Views",
+          "type": "array"
+        },
+        "interval": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TimeInterval"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "comment": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Comment"
+        }
+      },
+      "title": "ReanalysisFeedback",
+      "type": "object"
+    },
+    "ReviewPriority": {
+      "enum": [
+        "normal",
+        "high",
+        "urgent"
+      ],
+      "title": "ReviewPriority",
+      "type": "string"
+    },
+    "ReviewReason": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "evidence_uris": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Uris",
+          "type": "array"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "title": "ReviewReason",
+      "type": "object"
+    },
+    "ReviewTask": {
+      "additionalProperties": false,
+      "properties": {
+        "review_version": {
+          "default": "0.1.0",
+          "title": "Review Version",
+          "type": "string"
+        },
+        "review_id": {
+          "title": "Review Id",
+          "type": "string"
+        },
+        "episode_id": {
+          "title": "Episode Id",
+          "type": "string"
+        },
+        "priority": {
+          "$ref": "#/$defs/ReviewPriority"
+        },
+        "status": {
+          "default": "pending",
+          "title": "Status",
+          "type": "string"
+        },
+        "reasons": {
+          "items": {
+            "$ref": "#/$defs/ReviewReason"
+          },
+          "title": "Reasons",
+          "type": "array"
+        },
+        "proposal_uri": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Proposal Uri"
+        },
+        "agent_run_uri": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Agent Run Uri"
+        },
+        "evidence_manifest_uri": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence Manifest Uri"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "review_id",
+        "episode_id",
+        "priority",
+        "reasons"
+      ],
+      "title": "ReviewTask",
+      "type": "object"
+    },
+    "SemanticAnnotation": {
+      "additionalProperties": false,
+      "description": "VLM proposal only; it is not an approved ground-truth label.",
+      "properties": {
+        "annotation_version": {
+          "default": "0.1.0",
+          "title": "Annotation Version",
+          "type": "string"
+        },
+        "task_description": {
+          "title": "Task Description",
+          "type": "string"
+        },
+        "objects": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Objects",
+          "type": "array"
+        },
+        "outcome": {
+          "$ref": "#/$defs/TaskOutcome"
+        },
+        "segments": {
+          "items": {
+            "$ref": "#/$defs/SemanticSegment"
+          },
+          "title": "Segments",
+          "type": "array"
+        },
+        "anomalies": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Anomalies",
+          "type": "array"
+        },
+        "view_assessments": {
+          "items": {
+            "$ref": "#/$defs/ViewAssessment"
+          },
+          "title": "View Assessments",
+          "type": "array"
+        },
+        "overall_confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Overall Confidence",
+          "type": "number"
+        }
+      },
+      "required": [
+        "task_description",
+        "outcome",
+        "overall_confidence"
+      ],
+      "title": "SemanticAnnotation",
+      "type": "object"
+    },
+    "SemanticSegment": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "$ref": "#/$defs/PhaseLabel"
+        },
+        "start_seconds": {
+          "minimum": 0,
+          "title": "Start Seconds",
+          "type": "number"
+        },
+        "end_seconds": {
+          "exclusiveMinimum": 0,
+          "title": "End Seconds",
+          "type": "number"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "evidence_views": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Evidence Views",
+          "type": "array"
+        },
+        "confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        }
+      },
+      "required": [
+        "label",
+        "start_seconds",
+        "end_seconds",
+        "description",
+        "evidence_views",
+        "confidence"
+      ],
+      "title": "SemanticSegment",
+      "type": "object"
+    },
+    "TaskOutcome": {
+      "enum": [
+        "success",
+        "failure",
+        "uncertain"
+      ],
+      "title": "TaskOutcome",
+      "type": "string"
+    },
+    "TimeInterval": {
+      "additionalProperties": false,
+      "properties": {
+        "start_seconds": {
+          "minimum": 0,
+          "title": "Start Seconds",
+          "type": "number"
+        },
+        "end_seconds": {
+          "exclusiveMinimum": 0,
+          "title": "End Seconds",
+          "type": "number"
+        }
+      },
+      "required": [
+        "start_seconds",
+        "end_seconds"
+      ],
+      "title": "TimeInterval",
+      "type": "object"
+    },
+    "TraceStatus": {
+      "enum": [
+        "succeeded",
+        "failed",
+        "skipped"
+      ],
+      "title": "TraceStatus",
+      "type": "string"
+    },
+    "VerificationDecision": {
+      "enum": [
+        "confirm",
+        "correct",
+        "uncertain"
+      ],
+      "title": "VerificationDecision",
+      "type": "string"
+    },
+    "ViewAssessment": {
+      "additionalProperties": false,
+      "properties": {
+        "stream_name": {
+          "title": "Stream Name",
+          "type": "string"
+        },
+        "outcome": {
+          "$ref": "#/$defs/TaskOutcome"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        },
+        "confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        }
+      },
+      "required": [
+        "stream_name",
+        "outcome",
+        "summary",
+        "confidence"
+      ],
+      "title": "ViewAssessment",
+      "type": "object"
+    },
+    "ViewVerificationResult": {
+      "additionalProperties": false,
+      "properties": {
+        "view_name": {
+          "title": "View Name",
+          "type": "string"
+        },
+        "evidence_round": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Evidence Round",
+          "type": "integer"
+        },
+        "decision": {
+          "$ref": "#/$defs/VerificationDecision"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        },
+        "confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "supporting_intervals": {
+          "items": {
+            "$ref": "#/$defs/TimeInterval"
+          },
+          "title": "Supporting Intervals",
+          "type": "array"
+        },
+        "correction": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AnnotationCorrection"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "view_name",
+        "decision",
+        "summary",
+        "confidence"
+      ],
+      "title": "ViewVerificationResult",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "run_version": {
+      "default": "0.3.0",
+      "title": "Run Version",
+      "type": "string"
+    },
+    "run_id": {
+      "title": "Run Id",
+      "type": "string"
+    },
+    "episode_id": {
+      "title": "Episode Id",
+      "type": "string"
+    },
+    "agent_id": {
+      "title": "Agent Id",
+      "type": "string"
+    },
+    "agent_version": {
+      "title": "Agent Version",
+      "type": "string"
+    },
+    "status": {
+      "$ref": "#/$defs/AgentRunStatus"
+    },
+    "route": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/AgentRoute"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "started_at": {
+      "format": "date-time",
+      "title": "Started At",
+      "type": "string"
+    },
+    "updated_at": {
+      "format": "date-time",
+      "title": "Updated At",
+      "type": "string"
+    },
+    "source_manifest_uri": {
+      "title": "Source Manifest Uri",
+      "type": "string"
+    },
+    "orchestration_engine": {
+      "default": "native",
+      "title": "Orchestration Engine",
+      "type": "string"
+    },
+    "checkpoint_uri": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Checkpoint Uri"
+    },
+    "checkpoint_thread_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Checkpoint Thread Id"
+    },
+    "quality_report_uri": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Quality Report Uri"
+    },
+    "evidence": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/EvidenceBundle"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "adaptive_evidence": {
+      "items": {
+        "$ref": "#/$defs/EvidenceBundle"
+      },
+      "title": "Adaptive Evidence",
+      "type": "array"
+    },
+    "proposal": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SemanticAnnotation"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "evidence_assessment": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/EvidenceAssessment"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "risk_reports": {
+      "items": {
+        "$ref": "#/$defs/EvidenceRiskReport"
+      },
+      "title": "Risk Reports",
+      "type": "array"
+    },
+    "evidence_tool_calls": {
+      "items": {
+        "$ref": "#/$defs/EvidenceToolCall"
+      },
+      "title": "Evidence Tool Calls",
+      "type": "array"
+    },
+    "view_verifications": {
+      "items": {
+        "$ref": "#/$defs/ViewVerificationResult"
+      },
+      "title": "View Verifications",
+      "type": "array"
+    },
+    "conflict_reports": {
+      "items": {
+        "$ref": "#/$defs/ConflictReport"
+      },
+      "title": "Conflict Reports",
+      "type": "array"
+    },
+    "reanalysis_feedback": {
+      "items": {
+        "$ref": "#/$defs/ReanalysisFeedback"
+      },
+      "title": "Reanalysis Feedback",
+      "type": "array"
+    },
+    "evidence_round": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Evidence Round",
+      "type": "integer"
+    },
+    "refinements": {
+      "items": {
+        "$ref": "#/$defs/BoundaryRefinement"
+      },
+      "title": "Refinements",
+      "type": "array"
+    },
+    "validation": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/AnnotationValidation"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "review_task": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ReviewTask"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "model_invocation": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ModelInvocation"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "model_invocations": {
+      "items": {
+        "$ref": "#/$defs/ModelInvocation"
+      },
+      "title": "Model Invocations",
+      "type": "array"
+    },
+    "trace": {
+      "items": {
+        "$ref": "#/$defs/AgentTraceStep"
+      },
+      "title": "Trace",
+      "type": "array"
+    }
+  },
+  "required": [
+    "run_id",
+    "episode_id",
+    "agent_id",
+    "agent_version",
+    "status",
+    "source_manifest_uri"
+  ],
+  "title": "AgentRun",
+  "type": "object"
+}

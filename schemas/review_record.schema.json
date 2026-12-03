@@ -1,0 +1,226 @@
+{
+  "$defs": {
+    "FieldChange": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "before": {
+          "default": null,
+          "title": "Before"
+        },
+        "after": {
+          "default": null,
+          "title": "After"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "title": "FieldChange",
+      "type": "object"
+    },
+    "ReanalysisErrorType": {
+      "enum": [
+        "outcome",
+        "object",
+        "phase_boundary",
+        "task_description",
+        "occlusion",
+        "other"
+      ],
+      "title": "ReanalysisErrorType",
+      "type": "string"
+    },
+    "ReanalysisFeedback": {
+      "additionalProperties": false,
+      "properties": {
+        "error_types": {
+          "items": {
+            "$ref": "#/$defs/ReanalysisErrorType"
+          },
+          "title": "Error Types",
+          "type": "array"
+        },
+        "target_views": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Target Views",
+          "type": "array"
+        },
+        "interval": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TimeInterval"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "comment": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Comment"
+        }
+      },
+      "title": "ReanalysisFeedback",
+      "type": "object"
+    },
+    "ReviewAction": {
+      "enum": [
+        "approve",
+        "reject",
+        "reanalyze"
+      ],
+      "title": "ReviewAction",
+      "type": "string"
+    },
+    "TimeInterval": {
+      "additionalProperties": false,
+      "properties": {
+        "start_seconds": {
+          "minimum": 0,
+          "title": "Start Seconds",
+          "type": "number"
+        },
+        "end_seconds": {
+          "exclusiveMinimum": 0,
+          "title": "End Seconds",
+          "type": "number"
+        }
+      },
+      "required": [
+        "start_seconds",
+        "end_seconds"
+      ],
+      "title": "TimeInterval",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "record_version": {
+      "default": "0.2.0",
+      "title": "Record Version",
+      "type": "string"
+    },
+    "record_id": {
+      "title": "Record Id",
+      "type": "string"
+    },
+    "episode_id": {
+      "title": "Episode Id",
+      "type": "string"
+    },
+    "action": {
+      "$ref": "#/$defs/ReviewAction"
+    },
+    "reviewer": {
+      "title": "Reviewer",
+      "type": "string"
+    },
+    "comment": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Comment"
+    },
+    "reviewed_at": {
+      "format": "date-time",
+      "title": "Reviewed At",
+      "type": "string"
+    },
+    "proposal_uri": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Proposal Uri"
+    },
+    "final_annotation_uri": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Final Annotation Uri"
+    },
+    "review_record_uri": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Review Record Uri"
+    },
+    "validation_valid": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Validation Valid"
+    },
+    "changes": {
+      "items": {
+        "$ref": "#/$defs/FieldChange"
+      },
+      "title": "Changes",
+      "type": "array"
+    },
+    "reanalysis_feedback": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ReanalysisFeedback"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "required": [
+    "record_id",
+    "episode_id",
+    "action",
+    "reviewer"
+  ],
+  "title": "ReviewRecord",
+  "type": "object"
+}

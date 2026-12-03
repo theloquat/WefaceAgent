@@ -1,0 +1,26 @@
+{
+  "task_description": "move the cup into the bin",
+  "objects": ["cup", "bin"],
+  "outcome": "success",
+  "segments": [
+    {
+      "label": "approach",
+      "start_seconds": 0.0,
+      "end_seconds": 0.6,
+      "description": "approach",
+      "evidence_views": ["camera.head.rgb"],
+      "confidence": 1.0
+    },
+    {
+      "label": "manipulate_or_transport",
+      "start_seconds": 0.6,
+      "end_seconds": 1.7,
+      "description": "move",
+      "evidence_views": ["camera.head.rgb"],
+      "confidence": 1.0
+    }
+  ],
+  "anomalies": [],
+  "view_assessments": [],
+  "overall_confidence": 1.0
+}
